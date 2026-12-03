@@ -33,15 +33,24 @@ def gemini_story(prev_titles):
 أعد JSON فقط بهذا الشكل:
 {{"title": "...", "hashtags": ["...", "..."], "scenes": [{{"text": "...", "keywords": "..."}}]}}"""
     url = f"https://generativelanguage.googleapis.com/v1beta/models/{GEMINI_MODEL}:generateContent"
-    r = requests.post(
-        url,
-        headers={"x-goog-api-key": GEMINI_KEY},
-        json={
-            "contents": [{"parts": [{"text": prompt}]}],
-            "generationConfig": {"responseMimeType": "application/json", "temperature": 1.0},
-        },
-        timeout=120,
-    )
+       body = {
+        "contents": [{"parts": [{"text": prompt}]}],
+        "generationConfig": {"responseMimeType": "application/json", "temperature": 1.0},
+    }
+    for attempt in range(5):
+        r = requests.post(
+            url,
+            headers={"x-goog-api-key": GEMINI_KEY},
+            json=body,
+            timeout=120,
+        )
+        if r.status_code in (429, 500, 503):
+            print(f"Gemini busy ({r.status_code}), retry {attempt + 1}/5", flush=True)
+            time.sleep(15 * (attempt + 1))
+            continue
+        break
+    print(r.status_code, r.text[:300], flush=True)
+    r.raise_for_status()
     r.raise_for_status()
     text = r.json()["candidates"][0]["content"]["parts"][0]["text"]
     return json.loads(text)
