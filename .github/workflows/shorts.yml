@@ -19,8 +19,8 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Install fonts
-        run: sudo apt-get update && sudo apt-get install -y fonts-hosny-amiri
+      - name: Install fonts and ffmpeg
+        run: sudo apt-get update && sudo apt-get install -y fonts-hosny-amiri ffmpeg
 
       - name: Install Python packages
         run: pip install -r requirements.txt
