@@ -1,4 +1,5 @@
 import os
+import time
 import json
 import random
 import asyncio
@@ -32,9 +33,10 @@ def gemini_story(prev_titles):
 ابدأ بجملة تشدّ الانتباه. لا تكرر هذه العناوين السابقة: {prev_titles}
 أعد JSON فقط بهذا الشكل:
 {{"title": "...", "hashtags": ["...", "..."], "scenes": [{{"text": "...", "keywords": "..."}}]}}"""
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/{GEMINI_MODEL}:generateContent    body = {
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/{GEMINI_MODEL}:generateContent"
+    body = {
         "contents": [{"parts": [{"text": prompt}]}],
-        "generationConfig": {"responseMimeType": "application/json", "temperature": 1.0},
+        "generationConfig": {"responseMimeType": "application/json"},
     }
     for attempt in range(5):
         r = requests.post(
@@ -49,7 +51,6 @@ def gemini_story(prev_titles):
             continue
         break
     print(r.status_code, r.text[:300], flush=True)
-    r.raise_for_status()
     r.raise_for_status()
     text = r.json()["candidates"][0]["content"]["parts"][0]["text"]
     return json.loads(text)
