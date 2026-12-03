@@ -32,8 +32,7 @@ def gemini_story(prev_titles):
 ابدأ بجملة تشدّ الانتباه. لا تكرر هذه العناوين السابقة: {prev_titles}
 أعد JSON فقط بهذا الشكل:
 {{"title": "...", "hashtags": ["...", "..."], "scenes": [{{"text": "...", "keywords": "..."}}]}}"""
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/{GEMINI_MODEL}:generateContent"
-       body = {
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/{GEMINI_MODEL}:generateContent    body = {
         "contents": [{"parts": [{"text": prompt}]}],
         "generationConfig": {"responseMimeType": "application/json", "temperature": 1.0},
     }
