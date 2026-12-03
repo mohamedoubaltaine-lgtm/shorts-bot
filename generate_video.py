@@ -16,7 +16,7 @@ from PIL import Image, ImageDraw, ImageFont
 # ---------- الإعدادات (يمكنك تغييرها) ----------
 GEMINI_KEY = os.environ["GEMINI_API_KEY"]
 PEXELS_KEY = os.environ.get("PEXELS_API_KEY", "")
-GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-3.8-flash")
+GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite")
 VOICE = os.environ.get("TTS_VOICE", "ar-SA-HamedNeural")
 THEME = os.environ.get("STORY_THEME", "قصة قصيرة مشوقة تنتهي بعبرة")
 SCENES = 6
